@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; background: #fffacd; padding: 20px; }
+input { padding: 8px; margin: 5px; }
+button { padding: 8px; background: green; color: white; }
+</style>
+</head>
+
+<body>
+
+<h2>Edit Contact</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Contact: <input type="text" name="contact" value="{{ contact.contact }}"><br><br>
+    Location: <input type="text" name="location" value="{{ contact.location }}"><br><br>
+    <button>Save</button>
+</form>
+
+<a href="{% url 'contact_list' %}">Back</a>
+
+</body>
+</html>
